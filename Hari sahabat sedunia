@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hari Sahabat Sedunia 💜</title>
+
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Comic Sans MS', cursive;
+    }
+
+    body{
+        background: linear-gradient(135deg, #8A2BE2, #BA55D3);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        color: white;
+    }
+
+    .container{
+        text-align: center;
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(10px);
+        padding: 40px;
+        border-radius: 30px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        max-width: 500px;
+        width: 90%;
+    }
+
+    .stickers{
+        font-size: 60px;
+        margin-bottom: 20px;
+        animation: bounce 2s infinite;
+    }
+
+    h1{
+        margin-bottom: 15px;
+    }
+
+    p{
+        margin-bottom: 30px;
+        font-size: 18px;
+    }
+
+    .buttons{
+        position: relative;
+        height: 120px;
+    }
+
+    button{
+        border: none;
+        padding: 15px 35px;
+        font-size: 18px;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: bold;
+    }
+
+    #yesBtn{
+        background: #4CAF50;
+        color: white;
+    }
+
+    #yesBtn:hover{
+        transform: scale(1.1);
+    }
+
+    #noBtn{
+        background: #FF4D6D;
+        color: white;
+        position: absolute;
+        left: 55%;
+    }
+
+    .message{
+        margin-top: 25px;
+        font-size: 22px;
+        font-weight: bold;
+        display: none;
+    }
+
+    @keyframes bounce {
+        0%,100%{
+            transform: translateY(0);
+        }
+        50%{
+            transform: translateY(-10px);
+        }
+    }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="stickers">
+        🐻💜🌸🦋✨
+    </div>
+
+    <h1>🌎 Hari Sahabat Sedunia 🌎</h1>
+
+    <p>
+        Apakah kamu mau menjadi sahabat terbaikku selamanya? 🥹💜
+    </p>
+
+    <div class="buttons">
+        <button id="yesBtn">YES 💜</button>
+        <button id="noBtn">NO 😶</button>
+    </div>
+
+    <div class="message" id="message">
+        💜 YAY!! Terima kasih sudah menjadi sahabat terbaik! 🌸✨<br>
+        Persahabatan kita seperti bintang, selalu bersinar! ⭐🦋
+    </div>
+
+</div>
+
+<script>
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const message = document.getElementById("message");
+
+const kataLucu = [
+    "Yakin nggak mau? 🥺",
+    "Coba pikir lagi deh 😭",
+    "Sahabat sejati sulit dicari 🐻",
+    "No? Keyboard kamu pasti salah pencet 😆",
+    "Aku bawa cemilan loh 🍫",
+    "Masa iya nolak sahabat sebaik ini? 😎",
+    "Klik YES aja, lebih hemat energi 💜",
+    "NO sedang maintenance 🚧",
+    "Kamu lucu kalau pilih YES 🤭",
+    "Persahabatan itu indah 🌸"
+];
+
+let yesScale = 1;
+
+noBtn.addEventListener("mouseover", () => {
+
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+
+    noBtn.innerText =
+        kataLucu[Math.floor(Math.random() * kataLucu.length)];
+
+    yesScale += 0.1;
+    yesBtn.style.transform = `scale(${yesScale})`;
+});
+
+noBtn.addEventListener("click", () => {
+
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+
+    noBtn.innerText =
+        kataLucu[Math.floor(Math.random() * kataLucu.length)];
+});
+
+yesBtn.addEventListener("click", () => {
+    message.style.display = "block";
+
+    document.querySelector("p").innerHTML =
+        "💜 Terima kasih sudah memilih YES! 💜";
+
+    yesBtn.innerHTML = "Bestie Forever! 🫶";
+
+    noBtn.style.display = "none";
+});
+
+</script>
+
+</body>
+</html>
